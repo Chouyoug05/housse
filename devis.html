@@ -9,8 +9,8 @@
   <meta name="keywords" content="devis gratuit, rénovation, estimation, Habitat Confort Service">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- <link href="assets/img/favicon.png" rel="icon"> -->
+  <!-- <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"> -->
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -294,11 +294,26 @@
       transform: none;
     }
 
+    .service-pole {
+      background: color-mix(in srgb, var(--accent-color), transparent 98%);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent-color), transparent 90%);
+      margin-bottom: 20px;
+    }
+    
+    .service-pole h5 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid color-mix(in srgb, var(--accent-color), transparent 80%);
+    }
+    
     .service-checkboxes {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 15px;
-      margin-top: 20px;
+      margin-top: 10px;
     }
 
     .service-checkbox {
@@ -485,6 +500,16 @@
         font-size: 15px;
       }
 
+      .service-pole {
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+      
+      .service-pole h5 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      
       .service-checkboxes {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -832,31 +857,90 @@
         
         <form id="project-form">
           <div class="form-group">
-            <label>Quels services vous intéressent ?</label>
-            <div class="service-checkboxes">
-              <div class="service-checkbox">
-                <input type="checkbox" id="service-cuisine" name="services[]" value="cuisine">
-                <label for="service-cuisine">Cuisine</label>
+            <label>Quels services vous intéressent ? *</label>
+            <p class="text-muted mb-3" style="font-size: 14px;">Sélectionnez un ou plusieurs services selon vos besoins</p>
+            
+            <!-- Pôle 1: Structure & Enveloppe -->
+            <div class="service-pole mb-4">
+              <h5 class="mb-3" style="color: var(--accent-color); font-weight: 600;">
+                <i class="bi bi-building me-2"></i>Structure & Enveloppe
+              </h5>
+              <div class="service-checkboxes">
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-gros-oeuvre" name="services[]" value="gros-oeuvre">
+                  <label for="service-gros-oeuvre">Gros œuvre, extensions, murs porteurs</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-menuiseries" name="services[]" value="menuiseries">
+                  <label for="service-menuiseries">Menuiseries haute performance</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-ite" name="services[]" value="ite-facades">
+                  <label for="service-ite">ITE & façades</label>
+                </div>
               </div>
-              <div class="service-checkbox">
-                <input type="checkbox" id="service-salle-bain" name="services[]" value="salle-de-bain">
-                <label for="service-salle-bain">Salle de bain</label>
+            </div>
+            
+            <!-- Pôle 2: Fluides, Énergie & Connectivité -->
+            <div class="service-pole mb-4">
+              <h5 class="mb-3" style="color: var(--accent-color); font-weight: 600;">
+                <i class="bi bi-wind me-2"></i>Fluides, Énergie & Connectivité
+              </h5>
+              <div class="service-checkboxes">
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-cvc" name="services[]" value="cvc">
+                  <label for="service-cvc">CVC (PAC, VRV, VMC)</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-plomberie" name="services[]" value="plomberie">
+                  <label for="service-plomberie">Plomberie & sanitaires</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-electricite" name="services[]" value="electricite">
+                  <label for="service-electricite">Électricité, domotique, courants faibles</label>
+                </div>
               </div>
-              <div class="service-checkbox">
-                <input type="checkbox" id="service-isolation" name="services[]" value="isolation">
-                <label for="service-isolation">Isolation</label>
+            </div>
+            
+            <!-- Pôle 3: Second Œuvre & Finitions -->
+            <div class="service-pole mb-4">
+              <h5 class="mb-3" style="color: var(--accent-color); font-weight: 600;">
+                <i class="bi bi-palette me-2"></i>Second Œuvre & Finitions
+              </h5>
+              <div class="service-checkboxes">
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-platrerie" name="services[]" value="platrerie">
+                  <label for="service-platrerie">Plâtrerie, faux plafonds</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-revetements" name="services[]" value="revetements">
+                  <label for="service-revetements">Revêtements sols & murs</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-peinture" name="services[]" value="peinture">
+                  <label for="service-peinture">Peintures et finitions décoratives</label>
+                </div>
               </div>
-              <div class="service-checkbox">
-                <input type="checkbox" id="service-vmc" name="services[]" value="ventilation">
-                <label for="service-vmc">Ventilation (VMC)</label>
-              </div>
-              <div class="service-checkbox">
-                <input type="checkbox" id="service-electricite" name="services[]" value="electricite">
-                <label for="service-electricite">Électricité</label>
-              </div>
-              <div class="service-checkbox">
-                <input type="checkbox" id="service-revetements" name="services[]" value="revetements">
-                <label for="service-revetements">Revêtements</label>
+            </div>
+            
+            <!-- Services complémentaires -->
+            <div class="service-pole">
+              <h5 class="mb-3" style="color: var(--accent-color); font-weight: 600;">
+                <i class="bi bi-tools me-2"></i>Services complémentaires
+              </h5>
+              <div class="service-checkboxes">
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-cuisine" name="services[]" value="cuisine">
+                  <label for="service-cuisine">Cuisine</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-salle-bain" name="services[]" value="salle-de-bain">
+                  <label for="service-salle-bain">Salle de bain</label>
+                </div>
+                <div class="service-checkbox">
+                  <input type="checkbox" id="service-isolation" name="services[]" value="isolation">
+                  <label for="service-isolation">Isolation thermique</label>
+                </div>
               </div>
             </div>
           </div>
@@ -1041,6 +1125,12 @@
         // Validate current step
         if (currentStep === 2) {
           const form = document.getElementById('project-form');
+          // Vérifier qu'au moins un service est sélectionné
+          const checkedServices = form.querySelectorAll('input[name="services[]"]:checked');
+          if (checkedServices.length === 0) {
+            alert('Veuillez sélectionner au moins un service.');
+            return;
+          }
           if (!form.checkValidity()) {
             form.reportValidity();
             return;

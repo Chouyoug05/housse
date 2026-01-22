@@ -22,42 +22,16 @@
   document.addEventListener('scroll', toggleScrolled);
   window.addEventListener('load', toggleScrolled);
 
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  if (mobileNavToggleBtn) {
-    mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-  }
 
   /**
-   * Hide mobile nav on same-page/hash links
+   * Close dropdowns when clicking outside
    */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.navmenu .dropdown')) {
+      document.querySelectorAll('.navmenu .dropdown').forEach(dropdown => {
+        dropdown.classList.remove('active', 'show');
+      });
+    }
   });
 
   /**
@@ -235,5 +209,91 @@
   }
 
   productDetailFeatures();
+
+  /**
+   * Before/After Slider Functionality
+   */
+  function initBeforeAfterSliders() {
+    const containers = document.querySelectorAll('.before-after-container');
+    
+    containers.forEach(container => {
+      const wrapper = container.querySelector('.before-after-wrapper');
+      const afterImage = wrapper.querySelector('.after-image');
+      const sliderHandle = wrapper.querySelector('.slider-handle');
+      
+      if (!wrapper || !afterImage || !sliderHandle) return;
+      
+      let isDragging = false;
+      let currentPercentage = 50;
+      
+      // Fonction pour mettre à jour la position du slider
+      function updateSliderPosition(percentage) {
+        percentage = Math.max(0, Math.min(100, percentage));
+        currentPercentage = percentage;
+        
+        // Mettre à jour le clip-path de l'image "après"
+        afterImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+        
+        // Mettre à jour la position du handle
+        sliderHandle.style.left = `${percentage}%`;
+      }
+      
+      // Fonction pour obtenir le pourcentage depuis les coordonnées
+      function getPercentageFromEvent(e) {
+        const rect = wrapper.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        return ((clientX - rect.left) / rect.width) * 100;
+      }
+      
+      // Gestion du clic et du drag
+      function handleStart(e) {
+        isDragging = true;
+        container.style.cursor = 'grabbing';
+        updateSliderPosition(getPercentageFromEvent(e));
+        e.preventDefault();
+      }
+      
+      function handleMove(e) {
+        if (!isDragging) return;
+        updateSliderPosition(getPercentageFromEvent(e));
+        e.preventDefault();
+      }
+      
+      function handleEnd(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        container.style.cursor = 'grab';
+        e.preventDefault();
+      }
+      
+      // Événements souris
+      container.addEventListener('mousedown', handleStart);
+      document.addEventListener('mousemove', handleMove);
+      document.addEventListener('mouseup', handleEnd);
+      
+      // Événements tactiles
+      container.addEventListener('touchstart', handleStart, { passive: false });
+      document.addEventListener('touchmove', handleMove, { passive: false });
+      document.addEventListener('touchend', handleEnd);
+      
+      // Gestion du survol pour afficher le slider (optionnel - commenté pour éviter les conflits)
+      // container.addEventListener('mousemove', (e) => {
+      //   if (!isDragging) {
+      //     updateSliderPosition(getPercentageFromEvent(e));
+      //   }
+      // });
+      
+      // Initialiser à 50%
+      updateSliderPosition(50);
+    });
+  }
+  
+  // Initialiser les sliders au chargement de la page
+  window.addEventListener('load', initBeforeAfterSliders);
+  
+  // Réinitialiser si nécessaire après les animations AOS
+  window.addEventListener('load', () => {
+    setTimeout(initBeforeAfterSliders, 100);
+  });
 
 })();

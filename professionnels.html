@@ -28,6 +28,9 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
   
+  <!-- Menu Mobile CSS File -->
+  <link href="assets/css/menu-mobile.css?v=8.2" rel="stylesheet">
+  
   <!-- Chatbot CSS File -->
   <link href="assets/css/chatbot.css" rel="stylesheet">
 
@@ -46,23 +49,30 @@
     <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <img src="assets/img/apple-touch-icon.png" alt="Habitat Confort Service" class="logo-img" onerror="this.style.display='none'">
         <h1 class="sitename">Habitat Confort Service</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="professionnels.html" class="active">Professionnels</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="bureau-etudes.html">Bureau d'Études</a></li>
+          <li class="dropdown"><a href="nos-metiers.html"><span>Métiers</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="nos-metiers.html#structure-enveloppe"><strong>PÔLE 1 — STRUCTURE & ENVELOPPE</strong></a></li>
+              <li><a href="nos-metiers.html#fluides-energie"><strong>PÔLE 2 — FLUIDES, ÉNERGIE & CONNECTIVITÉ</strong></a></li>
+              <li><a href="nos-metiers.html#second-oeuvre"><strong>PÔLE 3 — SECOND ŒUVRE & FINITIONS</strong></a></li>
+            </ul>
+          </li>
+          <li><a href="professionnels.html" class="active">Pro</a></li>
+          <li><a href="particuliers.html">Particuliers</a></li>
+          <li><a href="accompagnement-aides.html">Aides</a></li>
+          <li><a href="index.html#portfolio">Réalisations</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="devis.html">Devis gratuit</a>
+      <a class="btn-getstarted" href="contact.html">Contact</a>
 
     </div>
   </header>
@@ -75,10 +85,9 @@
         <div class="container">
           <div class="row d-flex justify-content-center text-center">
             <div class="col-lg-8">
-              <h1 class="heading-title">Professionnels & Collectivités</h1>
+              <h1 class="heading-title">Performance, conformité et valorisation de vos actifs immobiliers</h1>
               <p class="mb-0">
-                Habitat Confort Service accompagne les professionnels et les collectivités dans leurs projets d'aménagement et de rénovation. 
-                Des solutions adaptées aux exigences spécifiques des espaces professionnels.
+                Solutions Bâtiment & Tertiaire adaptées aux exigences professionnelles. Réhabilitation, conformité et performance pour vos actifs immobiliers.
               </p>
             </div>
           </div>
@@ -99,16 +108,16 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <!-- Service Aménagement Commerces -->
-        <div class="service-detail-section mb-5" id="amenagement-commerces" data-aos="fade-up" data-aos-delay="100">
+        <!-- Section Réhabilitation tertiaire -->
+        <div class="service-detail-section mb-5" id="rehabilitation-tertiaire" data-aos="fade-up" data-aos-delay="100">
           <div class="row align-items-center gy-4">
             <div class="col-lg-6">
               <div class="service-content">
                 <div class="icon mb-3">
-                  <i class="bi bi-shop"></i>
+                  <i class="bi bi-building"></i>
                 </div>
-                <h2>Aménagement Commerces</h2>
-                <p class="lead">Conception et réalisation d'aménagements commerciaux sur mesure. Création d'espaces fonctionnels et attractifs adaptés à votre activité et à votre image de marque.</p>
+                <h2>Réhabilitation tertiaire</h2>
+                <p class="lead">Rénovation complète de vos locaux professionnels pour améliorer leur performance énergétique, leur conformité et leur valorisation.</p>
                 
                 <h4 class="mt-4 mb-3">Nos prestations</h4>
                 <ul class="feature-list">
@@ -462,6 +471,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  
+  <!-- Menu Mobile JS File -->
+  <script src="assets/js/menu-mobile.js?v=8.1"></script>
   
   <!-- Chatbot JS File -->
   <script src="assets/js/chatbot.js"></script>

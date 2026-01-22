@@ -25,6 +25,9 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="assets/vendor/drift-zoom/drift-basic.css" rel="stylesheet">
 
+  <!-- Menu Mobile CSS File -->
+  <link href="assets/css/menu-mobile.css?v=8.2" rel="stylesheet">
+  
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
   
@@ -46,23 +49,30 @@
     <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <img src="assets/img/apple-touch-icon.png" alt="Habitat Confort Service" class="logo-img" onerror="this.style.display='none'">
         <h1 class="sitename">Habitat Confort Service</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="index.html" class="active">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="professionnels.html">Professionnels</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="bureau-etudes.html">Bureau d'Études</a></li>
+          <li class="dropdown"><a href="nos-metiers.html"><span>Métiers</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="nos-metiers.html#structure-enveloppe"><strong>PÔLE 1 — STRUCTURE & ENVELOPPE</strong></a></li>
+              <li><a href="nos-metiers.html#fluides-energie"><strong>PÔLE 2 — FLUIDES, ÉNERGIE & CONNECTIVITÉ</strong></a></li>
+              <li><a href="nos-metiers.html#second-oeuvre"><strong>PÔLE 3 — SECOND ŒUVRE & FINITIONS</strong></a></li>
+            </ul>
+          </li>
+          <li><a href="professionnels.html">Pro</a></li>
+          <li><a href="particuliers.html">Particuliers</a></li>
+          <li><a href="accompagnement-aides.html">Aides</a></li>
+          <li><a href="index.html#portfolio">Réalisations</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="devis.html">Devis gratuit</a>
+      <a class="btn-getstarted" href="contact.html">Contact</a>
 
     </div>
   </header>
@@ -80,10 +90,10 @@
             <div class="col-lg-6 hero-text" data-aos="fade-right" data-aos-delay="200">
               <div class="hero-badge">
                 <i class="bi bi-star-fill"></i>
-                <span>Rénovation globale</span>
+                <span>Ingénierie & Réalisation</span>
               </div>
-              <h1>Rénover avec sens : confort, performance, durabilité.</h1>
-              <p>Habitat Confort Service vous accompagne dans votre projet de rénovation avec une approche centrée sur la qualité, la performance énergétique et le respect de l'environnement. Transformez votre habitat en un espace confortable et durable.</p>
+              <h1>Habita Confort Service : Ingénierie & Réalisation de Travaux Tous Corps d'État</h1>
+              <p>L'exigence technique au service de la rénovation globale. Nous pilotons vos projets de la conception à la livraison clé en main.</p>
 
               <div class="cta-hero" data-aos="fade-up" data-aos-delay="300">
                 <a href="devis.html" class="btn btn-primary btn-lg">
@@ -94,22 +104,28 @@
 
               <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
                 <div class="row">
-                  <div class="col-4">
+                  <div class="col-6 col-md-3">
                     <div class="stat-item">
-                      <h3><span data-purecounter-start="0" data-purecounter-end="500" data-purecounter-duration="1" class="purecounter"></span>+</h3>
-                      <p>Projets réalisés</p>
-                    </div>
-                  </div>
-                  <div class="col-4">
-                    <div class="stat-item">
-                      <h3><span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>+</h3>
+                      <h3><span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1" class="purecounter"></span></h3>
                       <p>Années d'expérience</p>
                     </div>
                   </div>
-                  <div class="col-4">
+                  <div class="col-6 col-md-3">
                     <div class="stat-item">
-                      <h3><span data-purecounter-start="0" data-purecounter-end="98" data-purecounter-duration="1" class="purecounter"></span>%</h3>
-                      <p>Clients satisfaits</p>
+                      <h3><span data-purecounter-start="0" data-purecounter-end="300" data-purecounter-duration="1" class="purecounter"></span></h3>
+                      <p>Projets TCE livrés</p>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                      <h3><span data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1" class="purecounter"></span>%</h3>
+                      <p>Garantie décennale</p>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                      <h3><span>RGE</span></h3>
+                      <p>Partenaire énergétique</p>
                     </div>
                   </div>
                 </div>
@@ -158,110 +174,50 @@
 
     </section><!-- /Hero Section -->
 
-    <!-- Home About Section -->
-    <section id="home-about" class="home-about section">
+    <!-- Manifeste Zéro Stress Section -->
+    <section id="manifeste-zero-stress" class="manifeste-zero-stress section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row align-items-center gy-5">
+        <div class="section-title text-center mb-5">
+          <h2>Manifeste « Zéro Stress »</h2>
+        </div>
 
-          <div class="col-lg-6 order-lg-2" data-aos="fade-left" data-aos-delay="200">
-            <div class="image-section">
-              <div class="main-image-wrapper">
-                <img src="assets/img/real-estate/property-exterior-7.webp" alt="Premium Property" class="img-fluid main-image">
-                <div class="floating-card">
-                  <div class="card-content">
-                    <div class="icon">
-                      <i class="bi bi-award"></i>
-                    </div>
-                    <div class="text">
-                      <span class="number"><span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>+</span>
-                      <span class="label">Awards Won</span>
-                    </div>
-                  </div>
-                </div>
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="manifeste-card text-center h-100 p-4">
+              <div class="manifeste-icon mb-3">
+                <i class="bi bi-person-check-fill"></i>
               </div>
-              <div class="secondary-images">
-                <div class="small-image">
-                  <img src="assets/img/real-estate/property-interior-8.webp" alt="Interior Design" class="img-fluid">
-                </div>
-                <div class="small-image">
-                  <img src="assets/img/real-estate/agent-3.webp" alt="Expert Agent" class="img-fluid">
-                </div>
-              </div>
+              <h3>Interlocuteur unique</h3>
+              <p>Un seul point de contact pour suivre votre projet de A à Z. Simplifiez vos échanges et gagnez en sérénité.</p>
             </div>
           </div>
 
-          <div class="col-lg-6 order-lg-1" data-aos="fade-right" data-aos-delay="300">
-            <div class="content-wrapper">
-              <div class="section-badge">
-                <i class="bi bi-buildings"></i>
-                <span>Habitat Confort Service</span>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="manifeste-card text-center h-100 p-4">
+              <div class="manifeste-icon mb-3">
+                <i class="bi bi-calculator-fill"></i>
               </div>
-
-              <h2>Notre vision : qualité, durabilité et performance énergétique</h2>
-
-              <p>Habitat Confort Service s'est repositionné avec une vision claire : offrir des solutions de rénovation qui allient qualité des matériaux, durabilité des installations et performance énergétique. Nous croyons qu'une rénovation réussie doit améliorer votre confort tout en préservant l'environnement et en optimisant votre consommation énergétique.</p>
-
-              <div class="stats-grid">
-                <div class="stat-item" data-aos="zoom-in" data-aos-delay="400">
-                  <div class="stat-number">
-                    <span data-purecounter-start="0" data-purecounter-end="500" data-purecounter-duration="2" class="purecounter"></span>+
-                  </div>
-                  <div class="stat-label">Projets réalisés</div>
-                </div>
-
-                <div class="stat-item" data-aos="zoom-in" data-aos-delay="450">
-                  <div class="stat-number">
-                    <span data-purecounter-start="0" data-purecounter-end="98" data-purecounter-duration="1" class="purecounter"></span>%
-                  </div>
-                  <div class="stat-label">Satisfaction client</div>
-                </div>
-
-                <div class="stat-item" data-aos="zoom-in" data-aos-delay="500">
-                  <div class="stat-number">
-                    <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>+
-                  </div>
-                  <div class="stat-label">Années d'expérience</div>
-                </div>
-              </div>
-
-              <div class="features-list">
-                <div class="feature-item">
-                  <i class="bi bi-check-circle"></i>
-                  <span>Matériaux de qualité et durables</span>
-                </div>
-                <div class="feature-item">
-                  <i class="bi bi-check-circle"></i>
-                  <span>Performance énergétique optimisée</span>
-                </div>
-                <div class="feature-item">
-                  <i class="bi bi-check-circle"></i>
-                  <span>Conformité réglementaire garantie</span>
-                </div>
-              </div>
-
-              <div class="cta-wrapper">
-                <a href="a-propos.html" class="btn-primary">
-                  <span>En savoir plus</span>
-                  <i class="bi bi-arrow-right-circle"></i>
-                </a>
-                <div class="contact-quick">
-                  <i class="bi bi-headset"></i>
-                  <div class="contact-text">
-                    <span>Besoin d'aide ?</span>
-                    <a href="tel:0752721304">07.52.72.13.04</a>
-                  </div>
-                </div>
-              </div>
+              <h3>Rigueur budgétaire</h3>
+              <p>Devis détaillés, sans frais cachés. Transparence totale sur les coûts pour une maîtrise parfaite de votre budget.</p>
             </div>
           </div>
 
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="manifeste-card text-center h-100 p-4">
+              <div class="manifeste-icon mb-3">
+                <i class="bi bi-shield-check-fill"></i>
+              </div>
+              <h3>Conformité normative</h3>
+              <p>Respect strict des DTU et normes de sécurité. Travaux conformes garantis pour votre tranquillité.</p>
+            </div>
+          </div>
         </div>
 
       </div>
 
-    </section><!-- /Home About Section -->
+    </section><!-- /Manifeste Zéro Stress Section -->
 
     <!-- Services Principaux Section -->
     <section id="featured-properties" class="featured-properties section">
@@ -548,7 +504,20 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="stack-card">
               <figure class="stack-media">
-                <img src="assets/img/real-estate/property-1.webp" alt="Rénovation Cuisine">
+                <div class="before-after-container">
+                  <div class="before-after-wrapper">
+                    <img class="before-image" src="assets/img/real-estate/property-exterior-1.webp" alt="Avant - Rénovation Cuisine">
+                    <img class="after-image" src="assets/img/real-estate/property-interior-1.webp" alt="Après - Rénovation Cuisine">
+                    <div class="slider-handle">
+                      <div class="slider-line"></div>
+                      <div class="slider-button">
+                        <i class="bi bi-arrows-expand"></i>
+                      </div>
+                    </div>
+                    <div class="before-label">Avant</div>
+                    <div class="after-label">Après</div>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="chip new">Nouveau</span>
                 </figcaption>
@@ -573,7 +542,20 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="stack-card">
               <figure class="stack-media">
-                <img src="assets/img/real-estate/property-2.webp" alt="Rénovation Salle de bain">
+                <div class="before-after-container">
+                  <div class="before-after-wrapper">
+                    <img class="before-image" src="assets/img/real-estate/property-exterior-4.webp" alt="Avant - Transformation Salle de bain">
+                    <img class="after-image" src="assets/img/real-estate/property-interior-2.webp" alt="Après - Transformation Salle de bain">
+                    <div class="slider-handle">
+                      <div class="slider-line"></div>
+                      <div class="slider-button">
+                        <i class="bi bi-arrows-expand"></i>
+                      </div>
+                    </div>
+                    <div class="before-label">Avant</div>
+                    <div class="after-label">Après</div>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="chip hot">Populaire</span>
                 </figcaption>
@@ -598,7 +580,20 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="stack-card">
               <figure class="stack-media">
-                <img src="assets/img/real-estate/property-3.webp" alt="Isolation Thermique">
+                <div class="before-after-container">
+                  <div class="before-after-wrapper">
+                    <img class="before-image" src="assets/img/real-estate/property-exterior-6.webp" alt="Avant - Isolation Thermique">
+                    <img class="after-image" src="assets/img/real-estate/property-interior-3.webp" alt="Après - Isolation Thermique">
+                    <div class="slider-handle">
+                      <div class="slider-line"></div>
+                      <div class="slider-button">
+                        <i class="bi bi-arrows-expand"></i>
+                      </div>
+                    </div>
+                    <div class="before-label">Avant</div>
+                    <div class="after-label">Après</div>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="chip exclusive">Performance</span>
                 </figcaption>
@@ -623,7 +618,20 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
             <div class="stack-card">
               <figure class="stack-media">
-                <img src="assets/img/real-estate/property-4.webp" alt="Installation Électricité">
+                <div class="before-after-container">
+                  <div class="before-after-wrapper">
+                    <img class="before-image" src="assets/img/real-estate/property-exterior-8.webp" alt="Avant - Mise aux Normes Électrique">
+                    <img class="after-image" src="assets/img/real-estate/property-interior-4.webp" alt="Après - Mise aux Normes Électrique">
+                    <div class="slider-handle">
+                      <div class="slider-line"></div>
+                      <div class="slider-button">
+                        <i class="bi bi-arrows-expand"></i>
+                      </div>
+                    </div>
+                    <div class="before-label">Avant</div>
+                    <div class="after-label">Après</div>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="chip new">Sécurité</span>
                 </figcaption>
@@ -648,7 +656,20 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
             <div class="stack-card">
               <figure class="stack-media">
-                <img src="assets/img/real-estate/property-5.webp" alt="Revêtements Sols et Murs">
+                <div class="before-after-container">
+                  <div class="before-after-wrapper">
+                    <img class="before-image" src="assets/img/real-estate/property-exterior-9.webp" alt="Avant - Revêtements Sols et Murs">
+                    <img class="after-image" src="assets/img/real-estate/property-interior-5.webp" alt="Après - Revêtements Sols et Murs">
+                    <div class="slider-handle">
+                      <div class="slider-line"></div>
+                      <div class="slider-button">
+                        <i class="bi bi-arrows-expand"></i>
+                      </div>
+                    </div>
+                    <div class="before-label">Avant</div>
+                    <div class="after-label">Après</div>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="chip hot">Esthétique</span>
                 </figcaption>
@@ -673,7 +694,20 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
             <div class="stack-card">
               <figure class="stack-media">
-                <img src="assets/img/real-estate/property-6.webp" alt="Rénovation Complète">
+                <div class="before-after-container">
+                  <div class="before-after-wrapper">
+                    <img class="before-image" src="assets/img/real-estate/property-exterior-10.webp" alt="Avant - Rénovation Complète">
+                    <img class="after-image" src="assets/img/real-estate/property-interior-6.webp" alt="Après - Rénovation Complète">
+                    <div class="slider-handle">
+                      <div class="slider-line"></div>
+                      <div class="slider-button">
+                        <i class="bi bi-arrows-expand"></i>
+                      </div>
+                    </div>
+                    <div class="before-label">Avant</div>
+                    <div class="after-label">Après</div>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="chip exclusive">Complet</span>
                 </figcaption>
@@ -929,6 +963,13 @@
   <script src="assets/vendor/drift-zoom/Drift.min.js"></script>
 
   <!-- Main JS File -->
+  <!-- Simple Google Drive Loader (charge depuis projects.json) -->
+  <script src="assets/js/simple-drive-loader.js"></script>
+  
+  <!-- Menu Mobile JS File -->
+  <script src="assets/js/menu-mobile.js?v=8.1"></script>
+  
+  <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
   
   <!-- Chatbot JS File -->

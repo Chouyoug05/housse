@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Test Menu Mobile</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/menu-mobile.css" rel="stylesheet">
+  
+  <style>
+    body { padding-top: 80px; }
+    .test-info {
+      padding: 20px;
+      margin: 20px;
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">Test Menu</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="bureau-etudes.html">Bureau d'Études</a></li>
+          <li class="dropdown"><a href="nos-metiers.html"><span>Métiers</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="nos-metiers.html#structure-enveloppe"><strong>PÔLE 1 — STRUCTURE & ENVELOPPE</strong></a></li>
+              <li><a href="nos-metiers.html#fluides-energie"><strong>PÔLE 2 — FLUIDES, ÉNERGIE & CONNECTIVITÉ</strong></a></li>
+              <li><a href="nos-metiers.html#second-oeuvre"><strong>PÔLE 3 — SECOND ŒUVRE & FINITIONS</strong></a></li>
+            </ul>
+          </li>
+          <li><a href="professionnels.html">Pro</a></li>
+          <li><a href="particuliers.html">Particuliers</a></li>
+          <li><a href="accompagnement-aides.html">Aides</a></li>
+          <li><a href="index.html#portfolio">Réalisations</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="contact.html">Contact</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="test-info">
+      <h2>Test du Menu Mobile</h2>
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>Ouvrez la console du navigateur (F12)</li>
+        <li>Réduisez la fenêtre pour passer en mode mobile</li>
+        <li>Cliquez sur le bouton burger (≡)</li>
+        <li>Le menu devrait s'afficher avec un fond blanc</li>
+        <li>Cliquez sur "Métiers" pour voir les 3 pôles</li>
+        <li>Vérifiez les messages dans la console</li>
+      </ol>
+      
+      <div id="status" style="margin-top: 20px; padding: 15px; background: white; border-radius: 5px;">
+        <p><strong>Status:</strong> <span id="statusText">En attente...</span></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Menu Mobile JS File -->
+  <script src="assets/js/menu-mobile.js"></script>
+  
+  <script>
+    // Test supplémentaire
+    window.addEventListener('load', function() {
+      const statusText = document.getElementById('statusText');
+      const burgerBtn = document.querySelector('.mobile-nav-toggle');
+      const dropdown = document.querySelector('.dropdown');
+      
+      if (burgerBtn && dropdown) {
+        statusText.innerHTML = '✅ Tous les éléments sont présents!';
+        statusText.style.color = 'green';
+      } else {
+        statusText.innerHTML = '❌ Éléments manquants: ' + 
+          (!burgerBtn ? 'Burger ' : '') + 
+          (!dropdown ? 'Dropdown ' : '');
+        statusText.style.color = 'red';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "projects": [
+    {
+      "id": "project-1",
+      "title": "Rénovation Cuisine Moderne",
+      "location": "Chilly Mazarin",
+      "beforeImage": "COLLEZ_ICI_LE_LIEN_GOOGLE_DRIVE_IMAGE_AVANT",
+      "afterImage": "COLLEZ_ICI_LE_LIEN_GOOGLE_DRIVE_IMAGE_APRES",
+      "tag": "new",
+      "tagLabel": "Nouveau",
+      "features": [
+        "Équipements haut de gamme",
+        "Finitions soignées"
+      ],
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "project-2",
+      "title": "Transformation Salle de bain",
+      "location": "Chilly Mazarin",
+      "beforeImage": "COLLEZ_ICI_LE_LIEN_GOOGLE_DRIVE_IMAGE_AVANT",
+      "afterImage": "COLLEZ_ICI_LE_LIEN_GOOGLE_DRIVE_IMAGE_APRES",
+      "tag": "hot",
+      "tagLabel": "Populaire",
+      "features": [
+        "Design personnalisé",
+        "Matériaux durables"
+      ],
+      "order": 2,
+      "active": true
+    }
+  ]
+}
+
