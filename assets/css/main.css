@@ -226,6 +226,48 @@ img {
   box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
+/* Style harmonisé pour tous les boutons "Demander un devis" */
+.btn.btn-primary,
+.btn.btn-primary.btn-lg {
+  background: var(--accent-color) !important;
+  color: var(--contrast-color) !important;
+  border: none !important;
+  border-radius: 50px !important;
+  padding: 14px 32px !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-color), transparent 60%) !important;
+}
+
+.btn.btn-primary.btn-lg {
+  padding: 16px 36px !important;
+  font-size: 1.1rem !important;
+}
+
+.btn.btn-primary:hover,
+.btn.btn-primary.btn-lg:hover {
+  background: color-mix(in srgb, var(--accent-color), black 10%) !important;
+  color: var(--contrast-color) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color), transparent 70%) !important;
+}
+
+.btn.btn-primary i,
+.btn.btn-primary.btn-lg i {
+  font-size: 1.1rem !important;
+  transition: transform 0.3s ease !important;
+}
+
+.btn.btn-primary:hover i,
+.btn.btn-primary.btn-lg:hover i {
+  transform: translateX(3px) !important;
+}
+
 @media (max-width: 1200px) {
   .header {
     padding-top: 10px;
@@ -3804,12 +3846,14 @@ section,
   background-color: var(--accent-color);
   color: var(--contrast-color);
   border-color: var(--accent-color);
+  border-radius: 50px;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-color), transparent 60%);
 }
 
 .call-to-action .cta-actions .btn.btn-primary:hover {
-  background-color: color-mix(in srgb, var(--accent-color), black 15%);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px color-mix(in srgb, var(--accent-color), transparent 70%);
+  background-color: color-mix(in srgb, var(--accent-color), black 10%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 .call-to-action .cta-actions .btn.btn-secondary {
@@ -6697,20 +6741,25 @@ section,
 }
 
 .services .cta-section .btn-cta {
-  background: var(--contrast-color);
-  color: var(--accent-color);
-  padding: 12px 30px;
-  border-radius: 8px;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  padding: 14px 32px;
+  border-radius: 50px;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-color), transparent 60%);
+  border: none;
 }
 
 .services .cta-section .btn-cta:hover {
-  background: color-mix(in srgb, var(--contrast-color), transparent 10%);
+  background: color-mix(in srgb, var(--accent-color), black 10%);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--default-color), transparent 70%);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color), transparent 70%);
+  color: var(--contrast-color);
 }
 
 @media (max-width: 768px) {

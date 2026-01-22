@@ -9,8 +9,8 @@
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <!-- <link href="assets/img/favicon.png" rel="icon"> -->
-  <!-- <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"> -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -25,6 +25,9 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="assets/vendor/drift-zoom/drift-basic.css" rel="stylesheet">
 
+  <!-- Menu Mobile CSS File -->
+  <link href="assets/css/menu-mobile.css?v=8.2" rel="stylesheet">
+  
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
   
@@ -46,32 +49,30 @@
     <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <img src="assets/img/apple-touch-icon.png" alt="Habitat Confort Service" class="logo-img" onerror="this.style.display='none'">
         <h1 class="sitename">Habitat Confort Service</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="index.html">Accueil</a></li>
-          <li><a href="bureau-etudes.html">Bureau d'Études intégré</a></li>
-          <li class="dropdown"><a href="#"><span>Nos Métiers</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="bureau-etudes.html">Bureau d'Études</a></li>
+          <li class="dropdown"><a href="nos-metiers.html"><span>Métiers</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="nos-metiers.html#structure-enveloppe">Structure & Enveloppe</a></li>
-              <li><a href="nos-metiers.html#fluides-energie">Fluides, Énergie & Connectivité</a></li>
-              <li><a href="nos-metiers.html#second-oeuvre">Second Œuvre & Finitions</a></li>
+              <li><a href="nos-metiers.html#structure-enveloppe"><strong>PÔLE 1 — STRUCTURE & ENVELOPPE</strong></a></li>
+              <li><a href="nos-metiers.html#fluides-energie"><strong>PÔLE 2 — FLUIDES, ÉNERGIE & CONNECTIVITÉ</strong></a></li>
+              <li><a href="nos-metiers.html#second-oeuvre"><strong>PÔLE 3 — SECOND ŒUVRE & FINITIONS</strong></a></li>
             </ul>
           </li>
-          <li><a href="professionnels.html">Professionnels</a></li>
+          <li><a href="professionnels.html">Pro</a></li>
           <li><a href="particuliers.html">Particuliers</a></li>
-          <li><a href="accompagnement-aides.html">Accompagnement & Aides</a></li>
+          <li><a href="accompagnement-aides.html">Aides</a></li>
           <li><a href="index.html#portfolio">Réalisations</a></li>
-          <li><a href="contact.html">Contact / Devis</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="devis.html">Devis gratuit</a>
+      <a class="btn-getstarted" href="devis.html">Devis</a>
 
     </div>
   </header>
@@ -675,6 +676,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  
+  <!-- Menu Mobile JS File -->
+  <script src="assets/js/menu-mobile.js?v=8.1"></script>
   
   <!-- Chatbot JS File -->
   <script src="assets/js/chatbot.js"></script>
