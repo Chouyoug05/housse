@@ -9,8 +9,8 @@
   <meta name="keywords" content="devis gratuit, rénovation, estimation, Habitat Confort Service">
 
   <!-- Favicons -->
-  <!-- <link href="assets/img/favicon.png" rel="icon"> -->
-  <!-- <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"> -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -22,6 +22,9 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
+  <!-- Menu Mobile CSS File -->
+  <link href="assets/css/menu-mobile.css?v=8.2" rel="stylesheet">
+  
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
@@ -41,6 +44,17 @@
       left: 0;
       right: 0;
       z-index: 1000;
+    }
+
+    .devis-header .btn-outline-secondary {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      transition: all 0.3s;
+    }
+    
+    .devis-header .btn-outline-secondary:hover {
+      background: var(--accent-color);
+      color: var(--contrast-color);
     }
 
     .devis-header .logo {
@@ -418,6 +432,11 @@
         padding: 0;
       }
 
+      .devis-header .btn-outline-secondary {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+      }
+      
       .devis-header .logo {
         font-size: 1.1rem;
         white-space: nowrap;
@@ -770,10 +789,16 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <a href="index.html" class="logo">
-            <i class="bi bi-house-heart-fill me-2" style="color: var(--accent-color);"></i>
-            Habitat Confort Service
-          </a>
+          <div class="d-flex align-items-center gap-3">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm" style="white-space: nowrap;">
+              <i class="bi bi-arrow-left me-1"></i>
+              Retour
+            </a>
+            <a href="index.html" class="logo d-flex align-items-center">
+              <img src="assets/img/apple-touch-icon.png" alt="Habitat Confort Service" class="logo-img" style="max-height: 36px; margin-right: 8px;" onerror="this.style.display='none'">
+              <span style="font-size: 1.5rem; font-weight: 700; color: var(--heading-color);">Habitat Confort Service</span>
+            </a>
+          </div>
         </div>
         <div class="col-md-6">
           <div class="progress-steps">
@@ -995,14 +1020,14 @@
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label for="firstname">Prénom *</label>
-                <input type="text" id="firstname" name="firstname" required>
+                <label for="prenom">Prénom *</label>
+                <input type="text" id="prenom" name="prenom" required>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group">
-                <label for="lastname">Nom *</label>
-                <input type="text" id="lastname" name="lastname" required>
+                <label for="nom">Nom *</label>
+                <input type="text" id="nom" name="nom" required>
               </div>
             </div>
           </div>
@@ -1013,26 +1038,26 @@
           </div>
 
           <div class="form-group">
-            <label for="phone">Téléphone *</label>
-            <input type="tel" id="phone" name="phone" required>
+            <label for="telephone">Téléphone *</label>
+            <input type="tel" id="telephone" name="telephone" required>
           </div>
 
           <div class="form-group">
-            <label for="address">Adresse</label>
-            <input type="text" id="address" name="address" placeholder="Adresse du projet">
+            <label for="adresse">Adresse</label>
+            <input type="text" id="adresse" name="adresse" placeholder="Adresse du projet">
           </div>
 
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label for="postal-code">Code postal</label>
-                <input type="text" id="postal-code" name="postal-code">
+                <label for="code_postal">Code postal</label>
+                <input type="text" id="code_postal" name="code_postal">
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group">
-                <label for="city">Ville</label>
-                <input type="text" id="city" name="city">
+                <label for="ville">Ville</label>
+                <input type="text" id="ville" name="ville">
               </div>
             </div>
           </div>
@@ -1165,10 +1190,67 @@
     document.getElementById('submit-form').addEventListener('click', function(e) {
       e.preventDefault();
       const contactForm = document.getElementById('contact-form');
+      const projectForm = document.getElementById('project-form');
+      
       if (contactForm.checkValidity()) {
-        // Here you would normally send the data to a server
-        // For now, we'll just show the confirmation step
-        nextStep();
+        // Collecter toutes les données
+        const formData = new FormData();
+        
+        // Données du formulaire de contact
+        formData.append('nom', document.getElementById('nom').value);
+        formData.append('prenom', document.getElementById('prenom').value);
+        formData.append('email', document.getElementById('email').value);
+        formData.append('telephone', document.getElementById('telephone').value);
+        formData.append('adresse', document.getElementById('adresse').value);
+        formData.append('code_postal', document.getElementById('code_postal').value);
+        formData.append('ville', document.getElementById('ville').value);
+        formData.append('message', document.getElementById('message').value);
+        
+        // Données du formulaire de projet
+        const selectedServices = projectForm.querySelectorAll('input[name="services[]"]:checked');
+        selectedServices.forEach(service => {
+          formData.append('services[]', service.value);
+        });
+        
+        formData.append('type_projet', document.getElementById('type_projet').value);
+        formData.append('surface', document.getElementById('surface').value);
+        formData.append('budget', document.getElementById('budget').value);
+        formData.append('delai', document.getElementById('delai').value);
+        
+        // Option choisie au step 1
+        const selectedOption = document.querySelector('.option-card.selected');
+        if (selectedOption) {
+          formData.append('option', selectedOption.dataset.option);
+        }
+        
+        // Afficher un message de chargement
+        const submitBtn = document.getElementById('submit-form');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Envoi en cours...';
+        
+        // Envoyer les données au serveur
+        fetch('forms/devis.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            // Afficher l'étape de confirmation
+            nextStep();
+          } else {
+            alert(data.message || 'Une erreur est survenue. Veuillez réessayer.');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+          }
+        })
+        .catch(error => {
+          console.error('Erreur:', error);
+          alert('Une erreur est survenue lors de l\'envoi. Veuillez réessayer ou nous contacter directement.');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        });
       } else {
         contactForm.reportValidity();
       }
@@ -1177,6 +1259,9 @@
     // Initialize
     updateStepIndicators();
   </script>
+
+  <!-- Menu Mobile JS File -->
+  <script src="assets/js/menu-mobile.js?v=8.1"></script>
 
 </body>
 
